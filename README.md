@@ -81,7 +81,7 @@ certifications:
   - NPTEL Elite + Silver → Competitive Programming (75%)
 
 problem_solving:
-  - 200+ problems solved on LeetCode
+  - 300+ problems solved on LeetCode
   - Strong DSA foundations
 
 academic:
