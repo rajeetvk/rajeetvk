@@ -21,7 +21,7 @@ institute:   IIIT Manipur
 cgpa:        9.03 / 10.0
 focus:       Backend Systems & Full-Stack Development
 building:    High-performance engines, real-time pipelines, scalable APIs
-seeking:     Software Engineering Internship
+seeking:     Full-time SDE roles (2027 graduate): backend / full-stack
 ```
 
 ---
@@ -42,29 +42,35 @@ tools      = ["Docker", "BullMQ", "Git", "Postman", "Render"]
 
 ```
 |
-├── FlashDb/              # High-performance in-memory database engine
+├── FlashDb/              # In-memory key-value database (Redis-compatible RESP)
 |   ├── Custom TCP server with binary-safe RESP parser
 |   ├── O(1) ops via Hash Map + Doubly Linked List (LRU eviction)
 |   ├── Lazy Expiration (TTL) via Unix timestamps
-|   ├── Write-Ahead Logging (AOF) — 100% crash recovery
+|   ├── Append-only file (AOF) persistence for crash recovery
 |   └── Stack: C++ · TCP Sockets · RESP · Hash Maps
 |
-├── Nexus/                # Real-time chat application
+├── nexus-chat/           # Real-time chat application
 |   ├── Concurrent Node.js backend with Socket.io + Socket Rooms
 |   ├── Custom JWT WebSocket handshake validation
 |   ├── O(1) active user tracking via in-memory Maps
 |   └── Stack: Node.js · Socket.io · PostgreSQL · JWT
 |
+├── secure-document-agent/ # Multi-tenant AI document assistant (RAG)
+|   ├── Per-workspace isolation of pgvector similarity search at the SQL level
+|   ├── Grounded RAG + agentic tool-calling (DB tasks, Discord webhooks)
+|   ├── Prompt-injection defense and idempotent document ingestion
+|   └── Stack: Node.js · Express · PostgreSQL (pgvector) · Google Gemini
+|
 ├── JobAlert/             # Automated job notification platform
 |   ├── Scrapes 20 jobs/min with Redis-backed BullMQ queue
-|   ├── Reduces main-thread blocking by 100%
+|   ├── Email delivery offloaded to background workers, keeping the API responsive
 |   ├── Stateless JWT auth with secure password resets
 |   ├── Containerized via Docker — deployed 24/7 on Render
 |   └── Stack: Node.js · PostgreSQL · Redis · BullMQ · Docker
 |
 └── OS-Scheduler/         # CPU scheduling simulator
-    ├── Native C++ engine — ~65% faster than naive implementations
-    ├── 6 algorithms: FCFS, SJF, Round Robin, Priority, etc.
+    ├── Scheduling algorithms implemented in a native C++ engine
+    ├── 6 algorithms: FCFS, SJF, SRTF, Round Robin, LJF, LRTF
     ├── Interactive Gantt Charts + CPU utilization metrics
     └── Stack: C++ · React (Vite) · Node.js
 ```
